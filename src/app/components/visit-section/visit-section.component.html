@@ -1,0 +1,95 @@
+<section
+  id="visite"
+  class="w-full bg-[#EAE1D4] overflow-x-clip border-t border-[#D5C8B8]"
+>
+  <div class="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,45%)_minmax(0,55%)]">
+    <div class="min-w-0 py-16 sm:py-24 px-[clamp(1rem,3.2vw,3.5rem)] flex flex-col justify-between gap-10">
+      <div>
+        <p class="overline-label text-[#7D5E30] mb-4">VISITE</p>
+        <h2 class="h2-section text-[#24211E] max-w-[14ch] mb-8">
+          Agende sua visita no Jardim Maia.
+        </h2>
+
+        <div class="space-y-6 text-sm sm:text-base text-[#24211E]">
+          <div>
+            <p class="overline-label text-[#7D5E30] mb-1.5">ENDEREÇO</p>
+            <p class="text-[#524C46] leading-[1.6] max-w-[36ch]">
+              {{ clinic.addressFull }}
+            </p>
+          </div>
+
+          <div>
+            <p class="overline-label text-[#7D5E30] mb-2">HORÁRIOS</p>
+            <dl class="space-y-1.5 text-[#524C46] max-w-[34ch]">
+              @for (item of clinic.hours; track item.label) {
+                <div class="flex items-baseline justify-between gap-4 border-b border-[#D5C8B8]/70 pb-1">
+                  <dt>{{ item.label }}</dt>
+                  <dd class="text-[#24211E] font-medium whitespace-nowrap">{{ item.value }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+
+          <div>
+            <p class="overline-label text-[#7D5E30] mb-2">CONTATO E REDES</p>
+            <div class="flex flex-col items-start gap-1.5 text-[#524C46]">
+              <a
+                [href]="clinic.whatsappBase"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[#5C2C35] underline underline-offset-4 decoration-[#D5C8B8] transition-colors"
+              >
+                WhatsApp {{ clinic.phoneDisplay }}
+              </a>
+              <a
+                [href]="clinic.instagramUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[#5C2C35] underline underline-offset-4 decoration-[#D5C8B8] transition-colors"
+              >
+                Instagram {{ clinic.instagramHandle }}
+              </a>
+              <a
+                [href]="clinic.facebookUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[#5C2C35] underline underline-offset-4 decoration-[#D5C8B8] transition-colors"
+              >
+                Facebook {{ clinic.facebookHandle }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+        <a
+          [href]="clinic.headerWhatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center bg-[#5C2C35] hover:bg-[#462027] text-[#F5EFE4] px-6 py-3.5 text-sm font-medium tracking-[0.02em] transition-colors whitespace-nowrap"
+        >
+          Agendar pelo WhatsApp
+        </a>
+        <a
+          [href]="clinic.googleMapsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center border border-[#24211E] text-[#24211E] hover:bg-[#24211E] hover:text-[#F5EFE4] px-6 py-3.5 text-sm font-medium tracking-[0.02em] transition-colors whitespace-nowrap"
+        >
+          Abrir no Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="min-w-0 min-h-[360px] lg:min-h-[560px] bg-[#D5C8B8]">
+      <iframe
+        [src]="mapEmbedUrl"
+        title="Mapa da Clínica Kárita Mantovani"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="w-full h-full min-h-[360px] lg:min-h-[560px] border-0 block"
+      ></iframe>
+    </div>
+  </div>
+</section>

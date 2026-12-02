@@ -1,0 +1,148 @@
+<section
+  id="topo"
+  appScrollDriven="hero"
+  class="relative w-full min-h-[92svh] bg-[#F5EFE4] overflow-x-clip pt-20 sm:pt-24 flex flex-col justify-between"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 220 420"
+    class="hidden md:block pointer-events-none absolute left-0 top-24 w-44 lg:w-56 h-auto select-none"
+    fill="none"
+  >
+    <path
+      d="M0 360 C48 332 82 286 92 224 C74 246 46 266 10 278 C46 238 72 190 78 134 C54 166 28 188 0 198"
+      stroke="rgba(125, 94, 48, 0.14)"
+      stroke-width="0.85"
+      stroke-linecap="round"
+    />
+    <path
+      d="M0 245 C36 226 66 196 86 154 C96 196 92 242 64 294"
+      stroke="rgba(125, 94, 48, 0.14)"
+      stroke-width="0.85"
+      stroke-linecap="round"
+    />
+    <path
+      d="M16 142 C44 106 58 66 56 26 C78 60 88 102 74 148"
+      stroke="rgba(125, 94, 48, 0.14)"
+      stroke-width="0.85"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <div class="relative z-10 w-full flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-12 lg:gap-10 pb-12 lg:pb-16">
+    <div class="min-w-0 px-[clamp(1rem,3.2vw,3.5rem)] lg:pr-8 pt-4 sm:pt-8 lg:pt-0">
+      <p class="overline-label text-[#7D5E30] mb-5 sm:mb-7">
+        EMAGRECIMENTO E ESTÉTICA INTEGRATIVA
+      </p>
+
+      <h1 class="h1-hero text-[#24211E] max-w-[14ch] sm:max-w-[15ch] mb-6 sm:mb-8">
+        Cuidado que <em class="italic font-normal text-[#5C2C35]">transforma</em> o corpo e acalma o ritmo.
+      </h1>
+
+      <p class="text-[0.98rem] sm:text-[1.08rem] leading-[1.7] text-[#524C46] max-w-[46ch] mb-7 sm:mb-9">
+        Conduzida pela {{ clinic.founder }} e equipe feminina em Guarulhos, a clínica une protocolos integrativos, rejuvenescimento e escuta individual.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2.5 mb-8 sm:mb-10">
+        <div class="flex items-center gap-1" aria-hidden="true">
+          @for (star of stars; track star) {
+            <svg class="w-4 h-4 text-[#7D5E30]" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.175 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+            </svg>
+          }
+        </div>
+        <span class="text-xs sm:text-sm text-[#524C46]">
+          Nota {{ clinic.rating }} no Google Maps com {{ clinic.reviewCount }} avaliações
+        </span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+        <a
+          [href]="clinic.heroWhatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center text-center bg-[#5C2C35] hover:bg-[#462027] text-[#F5EFE4] px-5 sm:px-7 py-3.5 text-sm font-medium tracking-[0.02em] transition-colors sm:whitespace-nowrap"
+        >
+          Agendar avaliação no WhatsApp
+        </a>
+        <a
+          [href]="clinic.googleMapsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center text-center border border-[#24211E] text-[#24211E] hover:bg-[#24211E] hover:text-[#F5EFE4] px-5 sm:px-7 py-3.5 text-sm font-medium tracking-[0.02em] transition-colors sm:whitespace-nowrap"
+        >
+          Ver no Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="min-w-0 relative px-[clamp(1rem,3.2vw,3.5rem)] lg:pl-0 lg:pr-0">
+      <div class="relative w-full lg:ml-auto">
+        <div
+          aria-hidden="true"
+          class="hidden sm:flex items-center justify-center absolute -left-8 lg:-left-14 top-8 z-30 w-28 h-28 lg:w-32 lg:h-32 pointer-events-none select-none seal-scroll-rotate"
+        >
+          <svg viewBox="0 0 140 140" class="w-full h-full">
+            <defs>
+              <path
+                id="heroSealPath"
+                d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
+              />
+            </defs>
+            <circle cx="70" cy="70" r="64" fill="rgba(245, 239, 228, 0.88)" stroke="rgba(125, 94, 48, 0.35)" stroke-width="0.75" />
+            <text
+              fill="#7D5E30"
+              font-size="8.4"
+              letter-spacing="2.3"
+              font-family="Plus Jakarta Sans, sans-serif"
+              font-weight="500"
+            >
+              <textPath href="#heroSealPath" startOffset="2%">
+                KÁRITA MANTOVANI   JARDIM MAIA   GUARULHOS
+              </textPath>
+            </text>
+            <path
+              d="M70 52 C64 60 64 72 70 84 C76 72 76 60 70 52 Z M70 84 C61 76 54 67 57 58 C64 64 67 74 70 84 Z M70 84 C79 76 86 67 83 58 C76 64 73 74 70 84 Z"
+              fill="none"
+              stroke="#5C2C35"
+              stroke-width="0.9"
+            />
+          </svg>
+        </div>
+
+        <div class="relative w-full aspect-[3/4] overflow-hidden wine-wall-backdrop flex items-center justify-center">
+          <img
+            src="assets/images/km-parede-vinho.webp"
+            alt="Parede vinho marsala da Clínica Kárita Mantovani com letreiro espelhado KM"
+            width="1280"
+            height="1092"
+            fetchpriority="high"
+            class="w-full h-auto max-h-full object-contain wine-wall-feather hero-main-zoom"
+          />
+        </div>
+
+        <div
+          class="hidden sm:block absolute -bottom-6 left-4 lg:-left-12 z-20 w-[36%] max-w-[230px] aspect-[3/4] overflow-hidden border-[6px] border-[#F5EFE4] bg-[#EAE1D4] hero-float-parallax"
+        >
+          <img
+            src="assets/images/km-cantinho-cha.webp"
+            alt="Estação de chá, café e água saborizada na recepção com quadro da flor de lótus"
+            width="1200"
+            height="1600"
+            class="w-full h-full object-cover object-[42%_45%]"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full border-t border-[#D5C8B8] px-[clamp(1rem,3.2vw,3.5rem)] py-4 sm:py-5">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[0.8125rem] text-[#524C46]">
+      <span>Segunda a sexta das 09h às 20h</span>
+      <span class="hidden sm:block h-3.5 w-px bg-[#D5C8B8]" aria-hidden="true"></span>
+      <span>Sábado das 09h às 14h</span>
+      <span class="hidden sm:block h-3.5 w-px bg-[#D5C8B8]" aria-hidden="true"></span>
+      <span>Atendimento com hora marcada</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<footer class="relative w-full overflow-x-clip bg-[#24211E] text-[#F5EFE4] border-t border-[#7D5E30]/50">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 paper-grain paper-grain-light"
+  ></div>
+
+  <div class="relative z-10 w-full px-[clamp(1rem,3.2vw,3.5rem)] py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 text-xs sm:text-sm">
+      <span class="font-serif-editorial text-lg text-[#F5EFE4]">{{ clinic.name }}</span>
+      <span class="hidden sm:inline-block h-3.5 w-px bg-[#F5EFE4]/25" aria-hidden="true"></span>
+      <span class="text-[#F5EFE4]/75">{{ clinic.addressShort }}</span>
+    </div>
+
+    <nav aria-label="Links institucionais" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#F5EFE4]/85">
+      <a
+        [href]="clinic.whatsappBase"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[#DFC496] transition-colors"
+      >
+        WhatsApp
+      </a>
+      <a
+        [href]="clinic.instagramUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[#DFC496] transition-colors"
+      >
+        Instagram
+      </a>
+      <a
+        [href]="clinic.facebookUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[#DFC496] transition-colors"
+      >
+        Facebook
+      </a>
+      <a
+        [href]="clinic.googleMapsUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[#DFC496] transition-colors"
+      >
+        Google Maps
+      </a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,158 @@
+<section
+  id="protocolos"
+  class="w-full bg-[#F5EFE4] overflow-x-clip py-20 sm:py-28 px-[clamp(1rem,3.2vw,3.5rem)]"
+>
+  <div class="w-full flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-12 sm:pb-16 border-b border-[#D5C8B8]">
+    <div class="min-w-0">
+      <p class="overline-label text-[#7D5E30] mb-4">PROTOCOLOS</p>
+      <h2 class="h2-section text-[#24211E] max-w-[16ch]">
+        Tratamentos pensados para a sua rotina.
+      </h2>
+    </div>
+    <p class="text-sm sm:text-base text-[#524C46] max-w-[34ch] leading-[1.6]">
+      Todo cuidado começa por uma avaliação individual com a equipe.
+    </p>
+  </div>
+
+  <div class="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,62%)_minmax(0,38%)] gap-10 lg:gap-16 items-start pt-4">
+    <div class="min-w-0">
+      @for (protocol of protocols; track protocol.id; let i = $index) {
+        <article
+          class="border-b border-[#D5C8B8] transition-colors duration-300"
+          [class]="activeIndex() === i ? 'border-l-2 border-l-[#5C2C35] pl-5 sm:pl-7' : 'border-l-2 border-l-transparent pl-0'"
+          (mouseenter)="selectProtocol(i)"
+        >
+          <button
+            type="button"
+            (click)="selectProtocol(i)"
+            (focus)="selectProtocol(i)"
+            [attr.aria-expanded]="activeIndex() === i"
+            class="w-full text-left py-8 sm:py-10 focus:outline-none group cursor-pointer"
+          >
+            <p
+              class="overline-label mb-3"
+              [class]="protocol.tagTone === 'coral' ? 'text-[#B84A40]' : 'text-[#7D5E30]'"
+            >
+              {{ protocol.tag }}
+            </p>
+            <h3
+              class="font-serif-editorial text-[1.85rem] sm:text-[2.45rem] leading-[1.08] tracking-[-0.015em] transition-colors duration-300"
+              [class]="activeIndex() === i ? 'text-[#5C2C35]' : 'text-[#24211E] group-hover:text-[#5C2C35]'"
+            >
+              {{ protocol.title }}
+            </h3>
+            <p class="mt-4 text-[0.95rem] sm:text-[1.02rem] leading-[1.68] text-[#524C46] max-w-[54ch]">
+              {{ protocol.description }}
+            </p>
+          </button>
+
+          <div class="pb-8 sm:pb-10">
+            <a
+              [href]="protocol.whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#5C2C35] hover:text-[#462027] underline underline-offset-4 decoration-[#7D5E30]/60 transition-colors"
+            >
+              <span>{{ protocol.ctaLabel }}</span>
+            </a>
+
+            @if (activeIndex() === i) {
+              <div class="lg:hidden mt-6 w-full aspect-[4/5] overflow-hidden bg-[#EAE1D4]">
+                @if (protocol.imageTreatment === 'parede') {
+                  <div class="w-full h-full wine-wall-backdrop flex items-center justify-center">
+                    <img
+                      [src]="protocol.image"
+                      [alt]="protocol.imageAlt"
+                      width="1280"
+                      height="1092"
+                      loading="lazy"
+                      class="w-full h-auto max-h-full object-contain wine-wall-feather"
+                    />
+                  </div>
+                } @else if (protocol.imageTreatment === 'recepcao') {
+                  <img
+                    [src]="protocol.image"
+                    [alt]="protocol.imageAlt"
+                    width="1200"
+                    height="1600"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-center saturate-[0.88] sepia-[0.09] contrast-[1.04]"
+                  />
+                } @else if (protocol.imageTreatment === 'cha') {
+                  <img
+                    [src]="protocol.image"
+                    [alt]="protocol.imageAlt"
+                    width="1200"
+                    height="1600"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-[42%_45%]"
+                  />
+                } @else {
+                  <img
+                    [src]="protocol.image"
+                    [alt]="protocol.imageAlt"
+                    width="1200"
+                    height="1600"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-center"
+                  />
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="hidden lg:block sticky top-24 min-w-0 pt-6">
+      <div class="relative w-full aspect-[3/4] overflow-hidden bg-[#EAE1D4]">
+        @for (protocol of protocols; track protocol.id; let i = $index) {
+          <div
+            class="absolute inset-0 w-full h-full transition-[opacity,transform] duration-500 ease-out"
+            [class]="activeIndex() === i ? 'z-20 opacity-100 scale-100' : 'z-0 opacity-0 scale-[1.03] pointer-events-none'"
+          >
+            @if (protocol.imageTreatment === 'parede') {
+              <div class="w-full h-full wine-wall-backdrop flex items-center justify-center">
+                <img
+                  [src]="protocol.image"
+                  [alt]="protocol.imageAlt"
+                  width="1280"
+                  height="1092"
+                  loading="lazy"
+                  class="w-full h-auto max-h-full object-contain wine-wall-feather"
+                />
+              </div>
+            } @else if (protocol.imageTreatment === 'recepcao') {
+              <img
+                [src]="protocol.image"
+                [alt]="protocol.imageAlt"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                class="w-full h-full object-cover object-center saturate-[0.88] sepia-[0.09] contrast-[1.04]"
+              />
+            } @else if (protocol.imageTreatment === 'cha') {
+              <img
+                [src]="protocol.image"
+                [alt]="protocol.imageAlt"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                class="w-full h-full object-cover object-[42%_45%]"
+              />
+            } @else {
+              <img
+                [src]="protocol.image"
+                [alt]="protocol.imageAlt"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                class="w-full h-full object-cover object-center"
+              />
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

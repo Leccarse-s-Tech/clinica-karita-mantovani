@@ -1,0 +1,120 @@
+<section
+  id="a-clinica"
+  appScrollDriven
+  class="relative w-full overflow-x-clip bg-[#462027] text-[#F5EFE4] py-20 sm:py-28"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(circle at 22% 18%, rgba(223, 196, 150, 0.14), transparent 52%), radial-gradient(circle at 82% 72%, rgba(92, 44, 53, 0.55), transparent 58%);"
+  ></div>
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 paper-grain paper-grain-light"
+  ></div>
+
+  <div
+    aria-hidden="true"
+    class="hidden lg:block pointer-events-none absolute right-0 top-0 bottom-0 w-20"
+    style="background-image: repeating-linear-gradient(90deg, rgba(223, 196, 150, 0.08) 0px, rgba(223, 196, 150, 0.08) 1px, transparent 1px, transparent 14px);"
+  ></div>
+
+  <div class="relative z-10 w-full px-[clamp(1rem,3.2vw,3.5rem)] pb-12 sm:pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 lg:gap-12 items-end">
+      <div class="min-w-0">
+        <p class="overline-label text-[#DFC496] mb-4">A CLÍNICA NO JARDIM MAIA</p>
+        <h2 class="h2-section text-[#F5EFE4] max-w-[16ch]">
+          Madeira ripada, jardim vertical e calma desde a chegada.
+        </h2>
+      </div>
+      <p class="min-w-0 text-[0.98rem] sm:text-[1.06rem] leading-[1.7] text-[#F5EFE4]/85 max-w-[44ch]">
+        Sob a direção da fisioterapeuta dermato-funcional {{ clinic.founder }}, o espaço foi pensado para receber com café, chá, organização nos horários e acolhimento genuíno.
+      </p>
+    </div>
+  </div>
+
+  <div class="relative z-10 hidden md:grid md:grid-cols-3 gap-6 lg:gap-8 px-[clamp(1rem,3.2vw,3.5rem)] py-4">
+    @for (item of photos; track item.image; let i = $index) {
+      <div
+        class="min-w-0 aspect-[3/4] overflow-hidden bg-[#5C2C35]"
+        [class]="i === 0 ? 'triptych-col-left' : (i === 2 ? 'triptych-col-right' : '')"
+      >
+        @if (item.treatment === 'recepcao') {
+          <img
+            [src]="item.image"
+            [alt]="item.alt"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            class="w-full h-full object-cover object-center saturate-[0.88] sepia-[0.09] contrast-[1.04]"
+          />
+        } @else if (item.treatment === 'cha') {
+          <img
+            [src]="item.image"
+            [alt]="item.alt"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            class="w-full h-full object-cover object-[42%_45%]"
+          />
+        } @else {
+          <img
+            [src]="item.image"
+            [alt]="item.alt"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            class="w-full h-full object-cover object-center"
+          />
+        }
+      </div>
+    }
+  </div>
+
+  <div class="relative z-10 flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 px-4 pb-2">
+    @for (item of photos; track item.image) {
+      <div class="w-[82vw] shrink-0 snap-center aspect-[3/4] overflow-hidden bg-[#5C2C35]">
+        @if (item.treatment === 'recepcao') {
+          <img
+            [src]="item.image"
+            [alt]="item.alt"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            class="w-full h-full object-cover object-center saturate-[0.88] sepia-[0.09] contrast-[1.04]"
+          />
+        } @else if (item.treatment === 'cha') {
+          <img
+            [src]="item.image"
+            [alt]="item.alt"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            class="w-full h-full object-cover object-[42%_45%]"
+          />
+        } @else {
+          <img
+            [src]="item.image"
+            [alt]="item.alt"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            class="w-full h-full object-cover object-center"
+          />
+        }
+      </div>
+    }
+  </div>
+
+  <div class="relative z-10 w-full px-[clamp(1rem,3.2vw,3.5rem)] mt-14 pt-8 border-t border-[#F5EFE4]/15">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#F5EFE4]/85">
+      @for (label of colophon; track label; let last = $last) {
+        <span>{{ label }}</span>
+        @if (!last) {
+          <span class="hidden sm:inline-block h-3.5 w-px bg-[#F5EFE4]/25" aria-hidden="true"></span>
+        }
+      }
+    </div>
+  </div>
+</section>
