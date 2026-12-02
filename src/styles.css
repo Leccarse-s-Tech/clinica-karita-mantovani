@@ -7,7 +7,7 @@
   --brand-wine-deep: #462027;
   --accent-bronze: #7D5E30;
   --accent-gold-light: #DFC496;
-  --accent-coral: #B84A40;
+  --accent-coral: #A63D34;
   --brand-botanical: #415D38;
   --ink-charcoal: #24211E;
   --ink-muted: #524C46;
@@ -69,38 +69,46 @@ app-root {
   opacity: 0.055;
 }
 
-.wine-wall-backdrop {
-  background: linear-gradient(180deg, #6A4B51 0%, #633D45 24%, #532128 66%, #3E0B10 100%);
-}
-
-.wine-wall-feather {
-  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
-}
-
-.hero-main-zoom {
-  transform: scale(calc(1.03 + var(--p, 0) * 0.06));
-  will-change: transform;
-}
-
-.hero-float-parallax {
-  transform: translate3d(0, calc(var(--p, 0) * -28px), 0);
-  will-change: transform;
-}
-
 .seal-scroll-rotate {
   transform: rotate(calc(var(--scroll-progress, 0) * 220deg));
   will-change: transform;
 }
 
-.ribbon-track-left {
-  transform: translate3d(calc(-6% + var(--p, 0) * -10%), 0, 0);
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
   will-change: transform;
 }
 
-.ribbon-track-right {
-  transform: translate3d(calc(-16% + var(--p, 0) * 10%), 0, 0);
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
   will-change: transform;
+}
+
+.marquee-section:hover .marquee-track-left,
+.marquee-section:hover .marquee-track-right {
+  animation-play-state: paused;
 }
 
 .triptych-col-left {
@@ -123,5 +131,20 @@ app-root {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  .scroll-progress-bar {
+    display: none !important;
+  }
+
+  .marquee-duplicate {
+    display: none !important;
+  }
+
+  .marquee-track-left,
+  .marquee-track-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
   }
 }

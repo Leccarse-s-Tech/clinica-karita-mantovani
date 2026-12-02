@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CLINIC_INFO, SANCTUARY_COLOPHON, SANCTUARY_ITEMS } from '../../data/clinic.data';
+import { CLINIC_INFO, SANCTUARY_ITEMS } from '../../data/clinic.data';
 import { ScrollDrivenDirective } from '../../directives/scroll-driven.directive';
 
 @Component({
@@ -11,5 +11,4 @@ import { ScrollDrivenDirective } from '../../directives/scroll-driven.directive'
 export class SanctuarySectionComponent {
   readonly clinic = CLINIC_INFO;
   readonly photos = SANCTUARY_ITEMS;
-  readonly colophon = SANCTUARY_COLOPHON;
 }

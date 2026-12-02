@@ -1,25 +1,44 @@
 <section
-  appScrollDriven
-  aria-label="Protocolos em destaque"
-  class="w-full overflow-x-clip bg-[#EAE1D4] border-y border-[#D5C8B8] py-7 sm:py-9 select-none"
+  aria-label="Especialidades da clínica"
+  class="marquee-section w-full overflow-x-clip bg-[#EAE1D4] border-y border-[#D5C8B8] py-7 sm:py-9 select-none"
 >
   <div class="flex flex-col gap-3 sm:gap-4">
-    <div class="ribbon-track-left flex items-center whitespace-nowrap">
-      @for (item of lineOne; track $index) {
-        <span class="font-serif-editorial text-[1.65rem] sm:text-[2.35rem] lg:text-[2.75rem] font-normal tracking-[-0.01em] text-[#24211E] px-5 sm:px-8">
-          {{ item }}
-        </span>
-        <span class="w-px h-5 sm:h-6 bg-[#7D5E30]/50 shrink-0" aria-hidden="true"></span>
-      }
+    <div class="marquee-track-left items-center whitespace-nowrap">
+      <div class="flex items-center shrink-0">
+        @for (item of lineOne; track $index) {
+          <span class="font-serif-editorial text-[1.55rem] sm:text-[2.25rem] lg:text-[2.65rem] font-normal tracking-[-0.01em] text-[#24211E] px-5 sm:px-8">
+            {{ item }}
+          </span>
+          <span class="w-px h-5 sm:h-6 bg-[#7D5E30]/50 shrink-0" aria-hidden="true"></span>
+        }
+      </div>
+      <div class="marquee-duplicate flex items-center shrink-0" aria-hidden="true">
+        @for (item of lineOne; track $index) {
+          <span class="font-serif-editorial text-[1.55rem] sm:text-[2.25rem] lg:text-[2.65rem] font-normal tracking-[-0.01em] text-[#24211E] px-5 sm:px-8">
+            {{ item }}
+          </span>
+          <span class="w-px h-5 sm:h-6 bg-[#7D5E30]/50 shrink-0"></span>
+        }
+      </div>
     </div>
 
-    <div class="ribbon-track-right flex items-center whitespace-nowrap">
-      @for (item of lineTwo; track $index) {
-        <span class="font-serif-editorial italic text-[1.55rem] sm:text-[2.15rem] lg:text-[2.5rem] font-normal tracking-[-0.01em] text-[#5C2C35] px-5 sm:px-8">
-          {{ item }}
-        </span>
-        <span class="w-px h-5 sm:h-6 bg-[#7D5E30]/50 shrink-0" aria-hidden="true"></span>
-      }
+    <div class="marquee-track-right items-center whitespace-nowrap">
+      <div class="flex items-center shrink-0">
+        @for (item of lineTwo; track $index) {
+          <span class="font-serif-editorial italic text-[1.45rem] sm:text-[2.05rem] lg:text-[2.45rem] font-normal tracking-[-0.01em] text-[#5C2C35] px-5 sm:px-8">
+            {{ item }}
+          </span>
+          <span class="w-px h-5 sm:h-6 bg-[#7D5E30]/50 shrink-0" aria-hidden="true"></span>
+        }
+      </div>
+      <div class="marquee-duplicate flex items-center shrink-0" aria-hidden="true">
+        @for (item of lineTwo; track $index) {
+          <span class="font-serif-editorial italic text-[1.45rem] sm:text-[2.05rem] lg:text-[2.45rem] font-normal tracking-[-0.01em] text-[#5C2C35] px-5 sm:px-8">
+            {{ item }}
+          </span>
+          <span class="w-px h-5 sm:h-6 bg-[#7D5E30]/50 shrink-0"></span>
+        }
+      </div>
     </div>
   </div>
 </section>

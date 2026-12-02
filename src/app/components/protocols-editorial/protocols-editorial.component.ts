@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { PROTOCOLS } from '../../data/clinic.data';
+import { Component } from '@angular/core';
+import { CARE_ITEMS } from '../../data/clinic.data';
 
 @Component({
   selector: 'app-protocols-editorial',
@@ -7,10 +7,5 @@ import { PROTOCOLS } from '../../data/clinic.data';
   templateUrl: './protocols-editorial.component.html',
 })
 export class ProtocolsEditorialComponent {
-  readonly protocols = PROTOCOLS;
-  readonly activeIndex = signal(0);
-
-  selectProtocol(index: number): void {
-    this.activeIndex.set(index);
-  }
+  readonly items = CARE_ITEMS;
 }

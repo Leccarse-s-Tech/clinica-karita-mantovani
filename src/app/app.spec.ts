@@ -19,7 +19,7 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Cuidado que transforma o corpo e acalma o ritmo.'
+      'Um corpo mais leve, uma pele viva e um cuidado feito para você.'
     );
   });
 });

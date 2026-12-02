@@ -10,5 +10,4 @@ import { ScrollDrivenDirective } from '../../directives/scroll-driven.directive'
 })
 export class HeroComponent {
   readonly clinic = CLINIC_INFO;
-  readonly stars = [0, 1, 2, 3, 4];
 }

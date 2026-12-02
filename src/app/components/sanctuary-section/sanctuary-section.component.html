@@ -23,13 +23,13 @@
   <div class="relative z-10 w-full px-[clamp(1rem,3.2vw,3.5rem)] pb-12 sm:pb-16">
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 lg:gap-12 items-end">
       <div class="min-w-0">
-        <p class="overline-label text-[#DFC496] mb-4">A CLÍNICA NO JARDIM MAIA</p>
+        <p class="overline-label text-[#DFC496] mb-4">A CLÍNICA</p>
         <h2 class="h2-section text-[#F5EFE4] max-w-[16ch]">
-          Madeira ripada, jardim vertical e calma desde a chegada.
+          Um espaço onde o cuidado começa antes da primeira sessão.
         </h2>
       </div>
       <p class="min-w-0 text-[0.98rem] sm:text-[1.06rem] leading-[1.7] text-[#F5EFE4]/85 max-w-[44ch]">
-        Sob a direção da fisioterapeuta dermato-funcional {{ clinic.founder }}, o espaço foi pensado para receber com café, chá, organização nos horários e acolhimento genuíno.
+        Sob a direção da {{ clinic.founder }}, fisioterapeuta dermato-funcional, você encontra escuta atenta, horários organizados e uma equipe feminina dedicada a fazer você se sentir à vontade do começo ao fim.
       </p>
     </div>
   </div>
@@ -65,7 +65,7 @@
             width="1200"
             height="1600"
             loading="lazy"
-            class="w-full h-full object-cover object-center"
+            class="w-full h-full object-cover object-[50%_62%] scale-[1.08]"
           />
         }
       </div>
@@ -100,21 +100,10 @@
             width="1200"
             height="1600"
             loading="lazy"
-            class="w-full h-full object-cover object-center"
+            class="w-full h-full object-cover object-[50%_62%] scale-[1.08]"
           />
         }
       </div>
     }
-  </div>
-
-  <div class="relative z-10 w-full px-[clamp(1rem,3.2vw,3.5rem)] mt-14 pt-8 border-t border-[#F5EFE4]/15">
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#F5EFE4]/85">
-      @for (label of colophon; track label; let last = $last) {
-        <span>{{ label }}</span>
-        @if (!last) {
-          <span class="hidden sm:inline-block h-3.5 w-px bg-[#F5EFE4]/25" aria-hidden="true"></span>
-        }
-      }
-    </div>
   </div>
 </section>

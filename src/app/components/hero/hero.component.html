@@ -1,7 +1,7 @@
 <section
   id="topo"
   appScrollDriven="hero"
-  class="relative w-full min-h-[92svh] bg-[#F5EFE4] overflow-x-clip pt-20 sm:pt-24 flex flex-col justify-between"
+  class="relative w-full min-h-[88svh] bg-[#F5EFE4] overflow-x-clip pt-20 sm:pt-24 flex items-center"
 >
   <svg
     aria-hidden="true"
@@ -29,49 +29,41 @@
     />
   </svg>
 
-  <div class="relative z-10 w-full flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-12 lg:gap-10 pb-12 lg:pb-16">
-    <div class="min-w-0 px-[clamp(1rem,3.2vw,3.5rem)] lg:pr-8 pt-4 sm:pt-8 lg:pt-0">
+  <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-12 lg:gap-10 py-8 sm:py-12 lg:py-14">
+    <div class="min-w-0 px-[clamp(1rem,3.2vw,3.5rem)] lg:pr-8">
       <p class="overline-label text-[#7D5E30] mb-5 sm:mb-7">
-        EMAGRECIMENTO E ESTÉTICA INTEGRATIVA
+        CLÍNICA KÁRITA MANTOVANI
       </p>
 
       <h1 class="h1-hero text-[#24211E] max-w-[14ch] sm:max-w-[15ch] mb-6 sm:mb-8">
-        Cuidado que <em class="italic font-normal text-[#5C2C35]">transforma</em> o corpo e acalma o ritmo.
+        Um corpo <em class="italic font-normal text-[#5C2C35]">mais leve</em>, uma pele viva e um cuidado feito para você.
       </h1>
 
-      <p class="text-[0.98rem] sm:text-[1.08rem] leading-[1.7] text-[#524C46] max-w-[46ch] mb-7 sm:mb-9">
-        Conduzida pela {{ clinic.founder }} e equipe feminina em Guarulhos, a clínica une protocolos integrativos, rejuvenescimento e escuta individual.
+      <p class="text-[0.98rem] sm:text-[1.08rem] leading-[1.7] text-[#524C46] max-w-[46ch] mb-8 sm:mb-10">
+        Na clínica da {{ clinic.founder }}, no Jardim Maia, emagrecimento e estética acontecem sem extremismos, com escuta real e acompanhamento próximo do início ao resultado.
       </p>
 
-      <div class="flex flex-wrap items-center gap-2.5 mb-8 sm:mb-10">
-        <div class="flex items-center gap-1" aria-hidden="true">
-          @for (star of stars; track star) {
-            <svg class="w-4 h-4 text-[#7D5E30]" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.175 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
-            </svg>
-          }
-        </div>
-        <span class="text-xs sm:text-sm text-[#524C46]">
-          Nota {{ clinic.rating }} no Google Maps com {{ clinic.reviewCount }} avaliações
-        </span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+      <div class="flex items-center">
         <a
           [href]="clinic.heroWhatsappUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center text-center bg-[#5C2C35] hover:bg-[#462027] text-[#F5EFE4] px-5 sm:px-7 py-3.5 text-sm font-medium tracking-[0.02em] transition-colors sm:whitespace-nowrap"
+          class="inline-flex items-center justify-center gap-3 text-center bg-[#5C2C35] hover:bg-[#462027] text-[#F5EFE4] px-6 sm:px-8 py-4 text-sm font-medium tracking-[0.02em] transition-colors sm:whitespace-nowrap"
         >
-          Agendar avaliação no WhatsApp
-        </a>
-        <a
-          [href]="clinic.googleMapsUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center text-center border border-[#24211E] text-[#24211E] hover:bg-[#24211E] hover:text-[#F5EFE4] px-5 sm:px-7 py-3.5 text-sm font-medium tracking-[0.02em] transition-colors sm:whitespace-nowrap"
-        >
-          Ver no Google Maps
+          <span>Quero agendar minha avaliação</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            class="w-4 h-4 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 10h12" />
+            <path d="M11 5l5 5-5 5" />
+          </svg>
         </a>
       </div>
     </div>
@@ -86,19 +78,19 @@
             <defs>
               <path
                 id="heroSealPath"
-                d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
+                d="M 70, 70 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0"
               />
             </defs>
-            <circle cx="70" cy="70" r="64" fill="rgba(245, 239, 228, 0.88)" stroke="rgba(125, 94, 48, 0.35)" stroke-width="0.75" />
+            <circle cx="70" cy="70" r="64" fill="rgba(245, 239, 228, 0.92)" stroke="rgba(125, 94, 48, 0.35)" stroke-width="0.75" />
             <text
               fill="#7D5E30"
-              font-size="8.6"
-              letter-spacing="3.5"
+              font-size="7.4"
+              letter-spacing="2.35"
               font-family="Plus Jakarta Sans, sans-serif"
               font-weight="500"
             >
-              <textPath href="#heroSealPath" startOffset="2%">
-                KÁRITA MANTOVANI    JARDIM MAIA    GUARULHOS
+              <textPath href="#heroSealPath" startOffset="0%">
+                KÁRITA MANTOVANI   JARDIM MAIA   GUARULHOS
               </textPath>
             </text>
             <path
@@ -110,39 +102,72 @@
           </svg>
         </div>
 
-        <div class="relative w-full aspect-[3/4] lg:max-h-[78vh] lg:aspect-[4/5] xl:aspect-[3/4] xl:max-h-[78vh] overflow-hidden wine-wall-backdrop flex items-center justify-center">
-          <img
-            src="assets/images/km-parede-vinho.webp"
-            alt="Parede vinho marsala da Clínica Kárita Mantovani com letreiro espelhado KM"
-            width="1280"
-            height="1092"
-            fetchpriority="high"
-            class="w-full h-auto max-h-full object-contain wine-wall-feather hero-main-zoom"
-          />
-        </div>
-
         <div
-          class="hidden sm:block absolute -bottom-6 left-4 lg:-left-12 z-20 w-[36%] max-w-[230px] aspect-[3/4] overflow-hidden border-[6px] border-[#F5EFE4] bg-[#EAE1D4] hero-float-parallax"
+          class="relative w-full aspect-[4/5] lg:aspect-auto lg:h-[78vh] lg:max-h-[760px] overflow-hidden flex items-center justify-center px-6 sm:px-10"
+          style="background: linear-gradient(155deg, #5C2C35 0%, #462027 65%, #37161C 100%);"
         >
-          <img
-            src="assets/images/km-cantinho-cha.webp"
-            alt="Estação de chá, café e água saborizada na recepção com quadro da flor de lótus"
-            width="1200"
-            height="1600"
-            class="w-full h-full object-cover object-[42%_45%]"
-          />
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0"
+            style="background: radial-gradient(circle at 30% 24%, rgba(223, 196, 150, 0.18), transparent 52%), radial-gradient(circle at 75% 78%, rgba(223, 196, 150, 0.09), transparent 50%);"
+          ></div>
+
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 paper-grain paper-grain-light"
+          ></div>
+
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-5 sm:inset-8 border border-[#DFC496]/15"
+          ></div>
+
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 120"
+            class="pointer-events-none absolute right-6 bottom-6 sm:right-10 sm:bottom-10 w-24 sm:w-32 h-auto"
+            fill="none"
+          >
+            <path
+              d="M96 106 C80 86 76 62 84 36 C70 54 64 76 70 106 M84 106 C96 86 108 72 114 54 C100 66 92 84 84 106"
+              stroke="rgba(223, 196, 150, 0.15)"
+              stroke-width="0.9"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <div class="relative z-10 flex flex-col items-center text-center max-w-[34rem] select-none">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 260 124"
+              class="w-40 sm:w-52 lg:w-60 h-auto mb-6 sm:mb-8"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="kmChampagneGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#EFE0BE" />
+                  <stop offset="52%" stop-color="#DFC496" />
+                  <stop offset="100%" stop-color="#C7A672" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M36 22 V102 M36 74 L92 22 M60 52 L100 102 M100 102 L126 30 C130 19 142 19 146 30 L170 96 C173 104 181 104 184 96 L204 30 C208 19 220 19 224 30 L244 102"
+                stroke="url(#kmChampagneGold)"
+                stroke-width="9.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <p class="font-serif-editorial text-[2.1rem] sm:text-[2.85rem] lg:text-[3.2rem] font-normal tracking-[0.01em] leading-[1.04] text-[#F5EFE4] mb-3 sm:mb-4">
+              {{ clinic.wordmark }}
+            </p>
+            <p class="text-[0.65rem] sm:text-[0.72rem] tracking-[0.26em] uppercase text-[#DFC496]/90 font-medium">
+              EMAGRECIMENTO E ESTÉTICA INTEGRATIVA
+            </p>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="relative z-10 w-full border-t border-[#D5C8B8] px-[clamp(1rem,3.2vw,3.5rem)] py-4 sm:py-5">
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[0.8125rem] text-[#524C46]">
-      <span>Segunda a sexta das 09h às 20h</span>
-      <span class="hidden sm:block h-3.5 w-px bg-[#D5C8B8]" aria-hidden="true"></span>
-      <span>Sábado das 09h às 14h</span>
-      <span class="hidden sm:block h-3.5 w-px bg-[#D5C8B8]" aria-hidden="true"></span>
-      <span>Atendimento com hora marcada</span>
     </div>
   </div>
 </section>
