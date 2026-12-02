@@ -70,12 +70,12 @@ app-root {
 }
 
 .wine-wall-backdrop {
-  background: linear-gradient(180deg, #75545B 0%, #663B43 22%, #55232A 65%, #3F0A0E 100%);
+  background: linear-gradient(180deg, #6A4B51 0%, #633D45 24%, #532128 66%, #3E0B10 100%);
 }
 
 .wine-wall-feather {
-  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
 }
 
 .hero-main-zoom {

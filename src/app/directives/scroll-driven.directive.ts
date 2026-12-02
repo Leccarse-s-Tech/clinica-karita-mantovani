@@ -72,7 +72,10 @@ export class ScrollDrivenDirective implements OnInit, OnDestroy {
       return;
     }
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       this.el.nativeElement.style.setProperty('--p', '0');
       document.documentElement.style.setProperty('--scroll-progress', '0');
       return;
