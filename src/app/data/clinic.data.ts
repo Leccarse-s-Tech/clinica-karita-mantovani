@@ -3,6 +3,11 @@ export interface OpeningHourItem {
   value: string;
 }
 
+export interface RibbonItem {
+  label: string;
+  italic: boolean;
+}
+
 export interface CareItem {
   id: string;
   title: string;
@@ -14,7 +19,8 @@ export interface CareItem {
 export interface SanctuaryPhotoItem {
   image: string;
   alt: string;
-  treatment: 'recepcao' | 'cha' | 'libertte';
+  treatment: 'recepcao' | 'cha';
+  caption: string;
 }
 
 export interface GoogleReviewItem {
@@ -64,59 +70,54 @@ export const CLINIC_INFO = {
   ] as OpeningHourItem[],
 };
 
-export const RIBBON_LINE_ONE: string[] = [
-  'Emagrecimento Sustentável',
-  'Drenagem Linfática',
-  'Rejuvenescimento Facial',
-  'Estética Corporal',
-];
-
-export const RIBBON_LINE_TWO: string[] = [
-  'Saúde Íntima Feminina',
-  'Ozonioterapia',
-  'Cuidado Individualizado',
-  'Jardim Maia, Guarulhos',
+export const RIBBON_ITEMS: RibbonItem[] = [
+  { label: 'Emagrecimento', italic: false },
+  { label: 'Drenagem Linfática', italic: true },
+  { label: 'Rejuvenescimento Facial', italic: false },
+  { label: 'Estética Corporal', italic: true },
+  { label: 'Saúde Íntima Feminina', italic: false },
+  { label: 'Ozonioterapia', italic: true },
 ];
 
 export const CARE_ITEMS: CareItem[] = [
   {
     id: 'emagrecimento',
-    title: 'Emagrecimento sustentável',
+    title: 'Emagrecer sem viver de dieta maluca',
     description:
-      'Perder peso com saúde, alimentação equilibrada e acompanhamento próximo de verdade, inclusive pelo programa Libertte-se, sem dietas malucas nem efeito sanfona.',
-    ctaLabel: 'Quero conversar sobre emagrecimento',
+      'Para quem cansou de restrição extrema e efeito sanfona. Com alimentação equilibrada, acompanhamento de perto e o programa Libertte-se, o peso vai embora e a leveza fica.',
+    ctaLabel: 'Quero emagrecer com saúde',
     whatsappUrl: buildWhatsAppUrl(
-      'Olá, quero conversar sobre o acompanhamento para emagrecimento sustentável na Clínica Kárita Mantovani.'
+      'Olá, quero conversar sobre o acompanhamento para emagrecer com saúde na Clínica Kárita Mantovani.'
     ),
   },
   {
     id: 'corporal',
-    title: 'Corpo leve e drenagem linfática',
+    title: 'Sair da sessão com o corpo leve',
     description:
-      'Sessões focadas em reduzir retenção de líquidos, aliviar o inchaço já na primeira visita e cuidar de celulite e gordura localizada com técnica e cuidado.',
-    ctaLabel: 'Quero agendar uma drenagem',
+      'Drenagem linfática com alívio imediato do inchaço e da retenção, somada a cuidados direcionados para celulite e gordura localizada.',
+    ctaLabel: 'Agendar minha drenagem',
     whatsappUrl: buildWhatsAppUrl(
       'Olá, quero agendar uma sessão de drenagem linfática na Clínica Kárita Mantovani.'
     ),
   },
   {
     id: 'facial',
-    title: 'Renovação e firmeza da pele',
+    title: 'Pele descansada, firme e natural',
     description:
-      'Tratamentos faciais e tecnologias a laser pensados para devolver viço, suavizar sinais do tempo e respeitar a naturalidade do seu rosto.',
-    ctaLabel: 'Quero avaliar minha pele',
+      'Rejuvenescimento facial e tecnologias a laser para devolver viço, textura uniforme e firmeza ao seu rosto, sem apagar quem você é.',
+    ctaLabel: 'Avaliar minha pele',
     whatsappUrl: buildWhatsAppUrl(
       'Olá, quero agendar uma avaliação para cuidar da minha pele na Clínica Kárita Mantovani.'
     ),
   },
   {
     id: 'integrativa',
-    title: 'Saúde íntima e bem-estar integrativo',
+    title: 'Saúde íntima sem tabu e com privacidade',
     description:
-      'Cuidado íntimo feminino e ozonioterapia conduzidos em ambiente reservado, com acolhimento, privacidade e olhar atento ao seu conforto.',
-    ctaLabel: 'Quero tirar dúvidas no WhatsApp',
+      'Cuidado íntimo feminino e ozonioterapia em ambiente reservado, conduzidos por uma equipe feminina atenta ao seu conforto e bem-estar.',
+    ctaLabel: 'Conversar em sigilo no WhatsApp',
     whatsappUrl: buildWhatsAppUrl(
-      'Olá, quero tirar dúvidas sobre saúde íntima feminina e ozonioterapia na Clínica Kárita Mantovani.'
+      'Olá, quero conversar em sigilo sobre saúde íntima feminina e ozonioterapia na Clínica Kárita Mantovani.'
     ),
   },
 ];
@@ -124,18 +125,15 @@ export const CARE_ITEMS: CareItem[] = [
 export const SANCTUARY_ITEMS: SanctuaryPhotoItem[] = [
   {
     image: 'assets/images/km-recepcao-painel.webp',
-    alt: 'Entrada da clínica com painel de madeira, banco de carvalho, fonte de água e plantas naturais',
+    alt: 'Recepção da Clínica Kárita Mantovani com madeira, folhagens e fonte de água',
     treatment: 'recepcao',
+    caption: 'Chegada calma no Jardim Maia, com horário reservado só para você.',
   },
   {
     image: 'assets/images/km-cantinho-cha.webp',
-    alt: 'Cantinho de café, chá e água saborizada na recepção com quadro fine-art da flor de lótus',
+    alt: 'Quadro fine-art da flor de lótus sobre madeira carvalho na recepção da clínica',
     treatment: 'cha',
-  },
-  {
-    image: 'assets/images/km-painel-libertte-se.webp',
-    alt: 'Parede verde natural e emblema do programa Libertte-se Emagrecimento Sustentável',
-    treatment: 'libertte',
+    caption: 'Café passado na hora, chá e um respiro antes de entrar na sala.',
   },
 ];
 

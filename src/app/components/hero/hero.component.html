@@ -1,7 +1,7 @@
 <section
   id="topo"
   appScrollDriven="hero"
-  class="relative w-full min-h-[88svh] bg-[#F5EFE4] overflow-x-clip pt-20 sm:pt-24 flex items-center"
+  class="relative w-full min-h-[88svh] surface-paper-warm overflow-x-clip pt-20 sm:pt-24 flex items-center"
 >
   <svg
     aria-hidden="true"
@@ -30,17 +30,17 @@
   </svg>
 
   <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-12 lg:gap-10 py-8 sm:py-12 lg:py-14">
-    <div class="min-w-0 px-[clamp(1rem,3.2vw,3.5rem)] lg:pr-8">
+    <div class="min-w-0 px-[clamp(1rem,3.2vw,3.5rem)] lg:pr-8 hero-copy-drift">
       <p class="overline-label text-[#7D5E30] mb-5 sm:mb-7">
         CLÍNICA KÁRITA MANTOVANI
       </p>
 
       <h1 class="h1-hero text-[#24211E] max-w-[14ch] sm:max-w-[15ch] mb-6 sm:mb-8">
-        Um corpo <em class="italic font-normal text-[#5C2C35]">mais leve</em>, uma pele viva e um cuidado feito para você.
+        Volte a se sentir <em class="italic font-normal text-[#5C2C35]">bem no próprio corpo</em>, sem guerra com o espelho.
       </h1>
 
       <p class="text-[0.98rem] sm:text-[1.08rem] leading-[1.7] text-[#524C46] max-w-[46ch] mb-8 sm:mb-10">
-        Na clínica da {{ clinic.founder }}, no Jardim Maia, emagrecimento e estética acontecem sem extremismos, com escuta real e acompanhamento próximo do início ao resultado.
+        Emagrecimento sem fórmulas extremas, estética de resultado visível e um acompanhamento próximo com a {{ clinic.founder }} e sua equipe feminina.
       </p>
 
       <div class="flex items-center">
@@ -48,13 +48,13 @@
           [href]="clinic.heroWhatsappUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-3 text-center bg-[#5C2C35] hover:bg-[#462027] text-[#F5EFE4] px-6 sm:px-8 py-4 text-sm font-medium tracking-[0.02em] transition-colors sm:whitespace-nowrap"
+          class="group inline-flex items-center justify-center gap-3 text-center bg-[#5C2C35] hover:bg-[#462027] text-[#F5EFE4] px-6 sm:px-8 py-4 text-sm font-medium tracking-[0.02em] transition-colors sm:whitespace-nowrap"
         >
           <span>Quero agendar minha avaliação</span>
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
-            class="w-4 h-4 shrink-0"
+            class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
             fill="none"
             stroke="currentColor"
             stroke-width="1.35"
@@ -102,14 +102,10 @@
           </svg>
         </div>
 
-        <div
-          class="relative w-full aspect-[4/5] lg:aspect-auto lg:h-[78vh] lg:max-h-[760px] overflow-hidden flex items-center justify-center px-6 sm:px-10"
-          style="background: linear-gradient(155deg, #5C2C35 0%, #462027 65%, #37161C 100%);"
-        >
+        <div class="relative w-full aspect-[4/5] lg:aspect-auto lg:h-[78vh] lg:max-h-[760px] overflow-hidden surface-velvet-wine flex items-center justify-center px-6 sm:px-10">
           <div
             aria-hidden="true"
-            class="pointer-events-none absolute inset-0"
-            style="background: radial-gradient(circle at 30% 24%, rgba(223, 196, 150, 0.18), transparent 52%), radial-gradient(circle at 75% 78%, rgba(223, 196, 150, 0.09), transparent 50%);"
+            class="pointer-events-none absolute inset-0 wine-sconce-glow"
           ></div>
 
           <div
@@ -136,7 +132,7 @@
             />
           </svg>
 
-          <div class="relative z-10 flex flex-col items-center text-center max-w-[34rem] select-none">
+          <div class="relative z-10 flex flex-col items-center text-center max-w-[34rem] select-none hero-monogram-depth">
             <svg
               aria-hidden="true"
               viewBox="0 0 260 124"

@@ -59,14 +59,54 @@ app-root {
 
 .paper-grain {
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
-  opacity: 0.055;
+  opacity: 0.10;
 }
 
 .paper-grain-light {
   mix-blend-mode: soft-light;
-  opacity: 0.055;
+  opacity: 0.09;
+}
+
+.surface-paper-warm {
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(ellipse 68% 55% at 14% 18%, rgba(223, 196, 150, 0.18), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 86% 78%, rgba(125, 94, 48, 0.07), transparent 64%);
+}
+
+.surface-travertine-tactile {
+  background-color: var(--bg-travertine);
+  background-image:
+    radial-gradient(ellipse 75% 60% at 24% 28%, rgba(245, 239, 228, 0.45), transparent 68%),
+    radial-gradient(ellipse 65% 55% at 82% 76%, rgba(125, 94, 48, 0.08), transparent 66%);
+}
+
+.surface-velvet-wine {
+  background: linear-gradient(155deg, #562730 0%, #462027 58%, #36151B 100%);
+}
+
+.wine-sconce-glow {
+  background:
+    radial-gradient(circle at 26% 24%, rgba(223, 196, 150, 0.18), transparent 48%),
+    radial-gradient(circle at 78% 72%, rgba(140, 66, 78, 0.32), transparent 54%);
+  transform: translate3d(
+    calc((var(--p, 0.5) - 0.5) * 32px),
+    calc((var(--p, 0.5) - 0.5) * -28px),
+    0
+  );
+  will-change: transform;
+}
+
+.hero-copy-drift {
+  transform: translate3d(0, calc(var(--p, 0) * -22px), 0);
+  will-change: transform;
+}
+
+.hero-monogram-depth {
+  transform: scale(calc(1 + var(--p, 0) * 0.045));
+  will-change: transform;
 }
 
 .seal-scroll-rotate {
@@ -74,7 +114,43 @@ app-root {
   will-change: transform;
 }
 
-@keyframes marquee-left {
+.scroll-hairline {
+  transform-origin: left center;
+  transform: scaleX(clamp(0.28, calc(0.28 + var(--p, 0.5) * 1.1), 1));
+  will-change: transform;
+}
+
+.care-row-even {
+  transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * -12px), 0);
+  will-change: transform;
+}
+
+.care-row-odd {
+  transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * 12px), 0);
+  will-change: transform;
+}
+
+.scene-one-parallax {
+  transform: translate3d(0, calc(-26px + var(--p, 0.5) * 52px), 0);
+  will-change: transform;
+}
+
+.scene-two-parallax {
+  transform: translate3d(0, calc(26px - var(--p, 0.5) * 52px), 0);
+  will-change: transform;
+}
+
+.scene-image-zoom {
+  transform: scale(calc(1.06 + (var(--p, 0.5) - 0.5) * 0.06));
+  will-change: transform;
+}
+
+.review-featured-drift {
+  transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * -18px), 0);
+  will-change: transform;
+}
+
+@keyframes marquee-single {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -83,42 +159,15 @@ app-root {
   }
 }
 
-@keyframes marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.marquee-track-left {
+.marquee-track-single {
   display: flex;
   width: max-content;
-  animation: marquee-left 36s linear infinite;
+  animation: marquee-single 34s linear infinite;
   will-change: transform;
 }
 
-.marquee-track-right {
-  display: flex;
-  width: max-content;
-  animation: marquee-right 42s linear infinite;
-  will-change: transform;
-}
-
-.marquee-section:hover .marquee-track-left,
-.marquee-section:hover .marquee-track-right {
+.marquee-section:hover .marquee-track-single {
   animation-play-state: paused;
-}
-
-.triptych-col-left {
-  transform: translate3d(0, calc(-24px + var(--p, 0.5) * 48px), 0);
-  will-change: transform;
-}
-
-.triptych-col-right {
-  transform: translate3d(0, calc(24px - var(--p, 0.5) * 48px), 0);
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,8 +190,7 @@ app-root {
     display: none !important;
   }
 
-  .marquee-track-left,
-  .marquee-track-right {
+  .marquee-track-single {
     flex-wrap: wrap;
     justify-content: center;
     width: 100%;

@@ -1,8 +1,9 @@
 <section
   id="avaliacoes"
-  class="w-full bg-[#F5EFE4] overflow-x-clip py-20 sm:py-28 px-[clamp(1rem,3.2vw,3.5rem)]"
+  appScrollDriven
+  class="w-full surface-paper-warm overflow-x-clip py-20 sm:py-28 px-[clamp(1rem,3.2vw,3.5rem)]"
 >
-  <div class="w-full flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-12 sm:pb-14">
+  <div class="w-full flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-10 sm:pb-12">
     <h2 class="h2-section text-[#24211E] max-w-[16ch]">
       Nota {{ clinic.rating }} nas palavras de quem se cuida aqui.
     </h2>
@@ -28,7 +29,9 @@
     </div>
   </div>
 
-  <article class="w-full bg-[#EAE1D4] border border-[#D5C8B8] p-8 sm:p-12 mb-6">
+  <div class="h-px w-full bg-[#D5C8B8] scroll-hairline mb-10" aria-hidden="true"></div>
+
+  <article class="w-full bg-[#EAE1D4] border border-[#D5C8B8] p-8 sm:p-12 mb-6 review-featured-drift">
     <div class="flex items-center gap-1 mb-6" aria-label="Avaliação 5 estrelas">
       @for (star of stars; track star) {
         <svg class="w-4 h-4 text-[#7D5E30]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
