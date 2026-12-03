@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgMarsala" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5C2C35" />
+      <stop offset="100%" stop-color="#462027" />
+    </linearGradient>
+    <linearGradient id="kmGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE0BE" />
+      <stop offset="52%" stop-color="#DFC496" />
+      <stop offset="100%" stop-color="#C7A672" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#bgMarsala)" />
+  <rect x="3.5" y="3.5" width="57" height="57" rx="9.5" stroke="#DFC496" stroke-opacity="0.28" stroke-width="1" />
+  <path
+    d="M11 21 V43 M11 35 L23 21 M16 29 L25 43 M25 43 L31 23 C32 20 35 20 36 23 L41.5 41.5 C42.2 43.5 44.2 43.5 45 41.5 L49.5 23 C50.5 20 53.5 20 54.5 23 L59 43"
+    stroke="url(#kmGold)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
