@@ -19,63 +19,41 @@
     style="background-image: repeating-linear-gradient(90deg, rgba(223, 196, 150, 0.08) 0px, rgba(223, 196, 150, 0.08) 1px, transparent 1px, transparent 14px);"
   ></div>
 
-  <div class="relative z-10 w-full px-[clamp(1rem,3.2vw,3.5rem)] pb-10 sm:pb-12">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 lg:gap-12 items-end">
-      <div class="min-w-0">
-        <p class="overline-label text-[#DFC496] mb-4">A EXPERIÊNCIA NA CLÍNICA</p>
-        <h2 class="h2-section text-[#F5EFE4] max-w-[16ch]">
-          Aqui você não é mais um horário na agenda.
-        </h2>
-      </div>
-      <p class="min-w-0 text-[0.98rem] sm:text-[1.06rem] leading-[1.7] text-[#F5EFE4]/85 max-w-[44ch]">
-        Liderada pela fisioterapeuta dermato-funcional {{ clinic.founder }}, a clínica foi criada para que você seja recebida pelo nome, ouvida com calma e acompanhada por uma equipe feminina que celebra cada conquista sua.
-      </p>
+  <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,52%)_minmax(0,48%)] items-center gap-10 lg:gap-16 px-[clamp(1rem,3.2vw,3.5rem)]">
+    <div class="min-w-0 relative aspect-[4/5] max-h-[78vh] w-full overflow-hidden bg-[#5C2C35]">
+      <img
+        [src]="photo.image"
+        [alt]="photo.alt"
+        width="1200"
+        height="1500"
+        loading="lazy"
+        class="w-full h-full object-cover object-center scene-image-zoom sepia-[0.22] saturate-[0.76] contrast-[1.06] brightness-[0.95]"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#462027]/45 via-transparent to-[#462027]/15"
+      ></div>
     </div>
-  </div>
 
-  <div class="relative z-10 px-[clamp(1rem,3.2vw,3.5rem)] mb-12 sm:mb-16">
-    <div class="h-px w-full bg-[#DFC496]/30 scroll-hairline" aria-hidden="true"></div>
-  </div>
+    <div class="min-w-0">
+      <h2 class="h2-section text-[#F5EFE4] max-w-[16ch]">
+        Aqui você não é mais um horário na agenda.
+      </h2>
 
-  <div class="relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,56%)_minmax(0,44%)] gap-10 lg:gap-14 items-start px-[clamp(1rem,3.2vw,3.5rem)]">
-    <figure class="min-w-0 scene-one-parallax">
-      <div class="relative w-full aspect-[4/5] overflow-hidden bg-[#5C2C35]">
-        <img
-          [src]="photos[0].image"
-          [alt]="photos[0].alt"
-          width="1200"
-          height="1500"
-          loading="lazy"
-          class="w-full h-full object-cover object-center scene-image-zoom sepia-[0.22] saturate-[0.76] contrast-[1.06] brightness-[0.95]"
-        />
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#462027]/45 via-transparent to-[#462027]/15"
-        ></div>
-      </div>
-      <figcaption class="mt-4 text-sm text-[#F5EFE4]/80 leading-[1.6]">
-        {{ photos[0].caption }}
-      </figcaption>
-    </figure>
+      <div class="h-px w-full bg-[#DFC496]/30 scroll-hairline my-7 sm:my-8" aria-hidden="true"></div>
 
-    <figure class="min-w-0 lg:mt-20 scene-two-parallax">
-      <div class="relative w-full aspect-[4/5] overflow-hidden bg-[#5C2C35]">
-        <img
-          [src]="photos[1].image"
-          [alt]="photos[1].alt"
-          width="1200"
-          height="1500"
-          loading="lazy"
-          class="w-full h-full object-cover object-center scene-image-zoom sepia-[0.14] saturate-[0.88] contrast-[1.05] brightness-[0.96]"
-        />
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#462027]/35 via-transparent to-transparent"
-        ></div>
-      </div>
-      <figcaption class="mt-4 text-sm text-[#F5EFE4]/80 leading-[1.6]">
-        {{ photos[1].caption }}
-      </figcaption>
-    </figure>
+      <p class="text-[0.98rem] sm:text-[1.06rem] leading-[1.72] text-[#F5EFE4]/85 max-w-[44ch] mb-8 sm:mb-10">
+        Liderada pela fisioterapeuta dermato-funcional {{ clinic.founder }}, a clínica foi criada para receber cada pessoa pelo nome, ouvir com calma e acompanhar cada evolução de perto.
+      </p>
+
+      <a
+        [href]="clinic.heroWhatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center border border-[#F5EFE4]/45 text-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#462027] px-6 py-3.5 text-sm font-medium tracking-[0.02em] transition-colors whitespace-nowrap"
+      >
+        Agendar minha avaliação
+      </a>
+    </div>
   </div>
 </section>

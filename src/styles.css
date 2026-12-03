@@ -130,16 +130,6 @@ app-root {
   will-change: transform;
 }
 
-.scene-one-parallax {
-  transform: translate3d(0, calc(-26px + var(--p, 0.5) * 52px), 0);
-  will-change: transform;
-}
-
-.scene-two-parallax {
-  transform: translate3d(0, calc(26px - var(--p, 0.5) * 52px), 0);
-  will-change: transform;
-}
-
 .scene-image-zoom {
   transform: scale(calc(1.06 + (var(--p, 0.5) - 0.5) * 0.06));
   will-change: transform;
